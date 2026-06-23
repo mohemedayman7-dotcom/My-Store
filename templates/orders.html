@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+</head>
+<body>
+    <h1>الطلبات</h1>
+    <a href="/orders/add">إضافة طلب</a>
+    <table border="1">
+        <tr>
+            <th>العميل</th>
+            <th>المنتج</th>
+            <th>الكمية</th>
+        </tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.product.name }}</td>
+            <td>{{ order.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/products">المنتجات</a>
+</body>
+</html>
